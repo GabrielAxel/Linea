@@ -1,0 +1,56 @@
+{
+  "loan_id": "CASE0010",
+  "borrower": {
+    "first_name": "Morgan",
+    "last_name": "Walker",
+    "dob": "1980-10-21",
+    "ssn_seed": "A00X10"
+  },
+  "employment": [
+    {
+      "employer": "Northwind Medical",
+      "type": "W2",
+      "annual_income": 242544.52,
+      "start_date": "2013-06-09"
+    }
+  ],
+  "assets": [
+    {
+      "type": "checking",
+      "institution": "Harbor Bank",
+      "avg_balance": 11720.56
+    }
+  ],
+  "liabilities": [
+    {
+      "type": "revolving",
+      "balance": 385976.15,
+      "payment": 10360.14
+    }
+  ],
+  "property": {
+    "state": "CO",
+    "purchase_price": 320759.85
+  },
+  "product": {
+    "type": "30yr_fixed",
+    "loan_amount": 239607.61,
+    "ltv": 0.747,
+    "dti": 0.513,
+    "fico": 756
+  },
+  "labels": {
+    "eligibility": "deny",
+    "conditions": [
+      "VOE_30DAYS",
+      "BANK_STMT_60DAYS",
+      "RESERVES_PROOF"
+    ],
+    "adverse_reasons": [
+      {
+        "code": "DTI_EXCESS",
+        "text": "Debt-to-income ratio exceeds 43%."
+      }
+    ]
+  }
+}

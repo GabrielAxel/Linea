@@ -24,3 +24,5 @@ streamlit
 tenacity
 jsonschema
 rapidfuzz
+
+httpx>=0.27

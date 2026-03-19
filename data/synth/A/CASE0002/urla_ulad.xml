@@ -1,0 +1,50 @@
+<!-- SYNTHETIC ULAD-LIKE; NOT FOR PRODUCTION -->
+<ULAD xmlns="urn:synthetic:ulad">
+  <LoanID>CASE0002</LoanID>
+  <Borrower>
+    <Name first="Sydney" last="Walker"/>
+    <DOB>1975-07-22</DOB>
+    <SSNSeed>A00X02</SSNSeed>
+  </Borrower>
+  <Loan>
+    <Program>CONF_30YR_FIXED</Program>
+    <FICO>670</FICO>
+    <LTV>0.745</LTV>
+    <DTI>0.363</DTI>
+    <LoanAmount currency="USD">703872.32</LoanAmount>
+  </Loan>
+  <Income>
+    <Employment type="W2">
+      <Employer>Northwind Medical</Employer>
+      <AnnualIncome currency="USD">212048.06</AnnualIncome>
+      <StartDate>2012-07-09</StartDate>
+    </Employment>
+  </Income>
+  <Assets>
+    <Asset type="checking">
+      <Institution>Harbor Bank</Institution>
+      <AvgBalance currency="USD">58501.71</AvgBalance>
+    </Asset>
+  </Assets>
+  <Liabilities>
+    <Liability type="revolving">
+      <Balance currency="USD">166117.52</Balance>
+      <Payment currency="USD">6422.62</Payment>
+    </Liability>
+  </Liabilities>
+  <Property>
+    <State>WA</State>
+    <PurchasePrice currency="USD">944795.06</PurchasePrice>
+  </Property>
+  <Labels>
+    <Eligibility>deny</Eligibility>
+    <Conditions>
+      <Condition code="VOE_30DAYS"/>
+      <Condition code="BANK_STMT_60DAYS"/>
+      <Condition code="RESERVES_PROOF"/>
+    </Conditions>
+    <AdverseReasons>
+      <Reason code="LOW_FICO"/>
+    </AdverseReasons>
+  </Labels>
+</ULAD>

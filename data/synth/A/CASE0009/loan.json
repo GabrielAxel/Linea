@@ -1,0 +1,56 @@
+{
+  "loan_id": "CASE0009",
+  "borrower": {
+    "first_name": "Morgan",
+    "last_name": "Brooks",
+    "dob": "1986-10-10",
+    "ssn_seed": "A00X09"
+  },
+  "employment": [
+    {
+      "employer": "Acme Analytics",
+      "type": "W2",
+      "annual_income": 66068.2,
+      "start_date": "2013-04-03"
+    }
+  ],
+  "assets": [
+    {
+      "type": "checking",
+      "institution": "Blue Ridge Savings",
+      "avg_balance": 88979.19
+    }
+  ],
+  "liabilities": [
+    {
+      "type": "revolving",
+      "balance": 82181.43,
+      "payment": 2263.82
+    }
+  ],
+  "property": {
+    "state": "WA",
+    "purchase_price": 862703.0
+  },
+  "product": {
+    "type": "30yr_fixed",
+    "loan_amount": 716906.19,
+    "ltv": 0.831,
+    "dti": 0.411,
+    "fico": 701
+  },
+  "labels": {
+    "eligibility": "counteroffer",
+    "conditions": [
+      "VOE_30DAYS",
+      "BANK_STMT_60DAYS",
+      "INCREASE_DOWN_PAYMENT"
+    ],
+    "adverse_reasons": [
+      {
+        "code": "LTV_EXCESS",
+        "text": "Loan-to-value ratio exceeds 80%."
+      }
+    ]
+  }
+}

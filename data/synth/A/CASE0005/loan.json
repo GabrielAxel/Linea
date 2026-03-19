@@ -1,0 +1,60 @@
+{
+  "loan_id": "CASE0005",
+  "borrower": {
+    "first_name": "Jordan",
+    "last_name": "Fletcher",
+    "dob": "1977-05-26",
+    "ssn_seed": "A00X05"
+  },
+  "employment": [
+    {
+      "employer": "Cobalt Systems",
+      "type": "W2",
+      "annual_income": 220371.81,
+      "start_date": "2018-06-05"
+    }
+  ],
+  "assets": [
+    {
+      "type": "checking",
+      "institution": "Frontier Trust",
+      "avg_balance": 8113.61
+    }
+  ],
+  "liabilities": [
+    {
+      "type": "revolving",
+      "balance": 343022.2,
+      "payment": 9674.33
+    }
+  ],
+  "property": {
+    "state": "OR",
+    "purchase_price": 395399.88
+  },
+  "product": {
+    "type": "30yr_fixed",
+    "loan_amount": 291014.31,
+    "ltv": 0.736,
+    "dti": 0.527,
+    "fico": 655
+  },
+  "labels": {
+    "eligibility": "deny",
+    "conditions": [
+      "VOE_30DAYS",
+      "BANK_STMT_60DAYS",
+      "RESERVES_PROOF"
+    ],
+    "adverse_reasons": [
+      {
+        "code": "LOW_FICO",
+        "text": "FICO score below 680 threshold."
+      },
+      {
+        "code": "DTI_EXCESS",
+        "text": "Debt-to-income ratio exceeds 43%."
+      }
+    ]
+  }
+}

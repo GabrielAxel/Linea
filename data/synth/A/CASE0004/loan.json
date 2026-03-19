@@ -1,0 +1,60 @@
+{
+  "loan_id": "CASE0004",
+  "borrower": {
+    "first_name": "Casey",
+    "last_name": "Grayson",
+    "dob": "1990-04-30",
+    "ssn_seed": "A00X04"
+  },
+  "employment": [
+    {
+      "employer": "Cobalt Systems",
+      "type": "W2",
+      "annual_income": 197861.69,
+      "start_date": "2017-07-20"
+    }
+  ],
+  "assets": [
+    {
+      "type": "checking",
+      "institution": "Acme Bank",
+      "avg_balance": 28502.45
+    }
+  ],
+  "liabilities": [
+    {
+      "type": "revolving",
+      "balance": 228438.17,
+      "payment": 6677.09
+    }
+  ],
+  "property": {
+    "state": "OR",
+    "purchase_price": 584306.04
+  },
+  "product": {
+    "type": "30yr_fixed",
+    "loan_amount": 493154.3,
+    "ltv": 0.844,
+    "dti": 0.405,
+    "fico": 678
+  },
+  "labels": {
+    "eligibility": "deny",
+    "conditions": [
+      "VOE_30DAYS",
+      "BANK_STMT_60DAYS",
+      "RESERVES_PROOF"
+    ],
+    "adverse_reasons": [
+      {
+        "code": "LOW_FICO",
+        "text": "FICO score below 680 threshold."
+      },
+      {
+        "code": "LTV_EXCESS",
+        "text": "Loan-to-value ratio exceeds 80%."
+      }
+    ]
+  }
+}

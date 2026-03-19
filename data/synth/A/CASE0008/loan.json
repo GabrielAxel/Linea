@@ -1,0 +1,56 @@
+{
+  "loan_id": "CASE0008",
+  "borrower": {
+    "first_name": "Alex",
+    "last_name": "Adams",
+    "dob": "1981-12-20",
+    "ssn_seed": "A00X08"
+  },
+  "employment": [
+    {
+      "employer": "Summit Manufacturing",
+      "type": "W2",
+      "annual_income": 270204.71,
+      "start_date": "2017-08-12"
+    }
+  ],
+  "assets": [
+    {
+      "type": "checking",
+      "institution": "Blue Ridge Savings",
+      "avg_balance": 10652.74
+    }
+  ],
+  "liabilities": [
+    {
+      "type": "revolving",
+      "balance": 274046.88,
+      "payment": 8809.66
+    }
+  ],
+  "property": {
+    "state": "OR",
+    "purchase_price": 347447.59
+  },
+  "product": {
+    "type": "30yr_fixed",
+    "loan_amount": 317914.54,
+    "ltv": 0.915,
+    "dti": 0.391,
+    "fico": 684
+  },
+  "labels": {
+    "eligibility": "deny",
+    "conditions": [
+      "VOE_30DAYS",
+      "BANK_STMT_60DAYS",
+      "RESERVES_PROOF"
+    ],
+    "adverse_reasons": [
+      {
+        "code": "LTV_EXCESS",
+        "text": "Loan-to-value ratio exceeds 80%."
+      }
+    ]
+  }
+}

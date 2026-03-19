@@ -1,0 +1,60 @@
+{
+  "loan_id": "CASE0006",
+  "borrower": {
+    "first_name": "Morgan",
+    "last_name": "Ellis",
+    "dob": "1979-07-16",
+    "ssn_seed": "A00X06"
+  },
+  "employment": [
+    {
+      "employer": "Cobalt Systems",
+      "type": "W2",
+      "annual_income": 134321.21,
+      "start_date": "2018-01-16"
+    }
+  ],
+  "assets": [
+    {
+      "type": "checking",
+      "institution": "Granite Credit Union",
+      "avg_balance": 15528.43
+    }
+  ],
+  "liabilities": [
+    {
+      "type": "revolving",
+      "balance": 112506.97,
+      "payment": 3495.72
+    }
+  ],
+  "property": {
+    "state": "CA",
+    "purchase_price": 707123.55
+  },
+  "product": {
+    "type": "30yr_fixed",
+    "loan_amount": 581255.56,
+    "ltv": 0.822,
+    "dti": 0.312,
+    "fico": 655
+  },
+  "labels": {
+    "eligibility": "deny",
+    "conditions": [
+      "VOE_30DAYS",
+      "BANK_STMT_60DAYS",
+      "RESERVES_PROOF"
+    ],
+    "adverse_reasons": [
+      {
+        "code": "LOW_FICO",
+        "text": "FICO score below 680 threshold."
+      },
+      {
+        "code": "LTV_EXCESS",
+        "text": "Loan-to-value ratio exceeds 80%."
+      }
+    ]
+  }
+}

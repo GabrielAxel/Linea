@@ -1,4 +1,4 @@
-"""Generate synthetic mortgage loan cohorts for the AmeriSave AI demo.
+"""Generate synthetic mortgage loan cohorts for the Linea AI demo.
 
 Each invocation produces deterministic loan folders under ``data/synth`` that
 later scripts (``scripts/ulad_from_json.py``, ``scripts/render_docs.py``) will

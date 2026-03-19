@@ -1,0 +1,50 @@
+<!-- SYNTHETIC ULAD-LIKE; NOT FOR PRODUCTION -->
+<ULAD xmlns="urn:synthetic:ulad">
+  <LoanID>CASE0001</LoanID>
+  <Borrower>
+    <Name first="Casey" last="Brooks"/>
+    <DOB>1987-09-17</DOB>
+    <SSNSeed>A00X01</SSNSeed>
+  </Borrower>
+  <Loan>
+    <Program>CONF_30YR_FIXED</Program>
+    <FICO>731</FICO>
+    <LTV>0.809</LTV>
+    <DTI>0.242</DTI>
+    <LoanAmount currency="USD">249137.34</LoanAmount>
+  </Loan>
+  <Income>
+    <Employment type="W2">
+      <Employer>Cobalt Systems</Employer>
+      <AnnualIncome currency="USD">73919.74</AnnualIncome>
+      <StartDate>2014-05-29</StartDate>
+    </Employment>
+  </Income>
+  <Assets>
+    <Asset type="checking">
+      <Institution>Acme Bank</Institution>
+      <AvgBalance currency="USD">8314.84</AvgBalance>
+    </Asset>
+  </Assets>
+  <Liabilities>
+    <Liability type="revolving">
+      <Balance currency="USD">44905.99</Balance>
+      <Payment currency="USD">1493.33</Payment>
+    </Liability>
+  </Liabilities>
+  <Property>
+    <State>CO</State>
+    <PurchasePrice currency="USD">307957.16</PurchasePrice>
+  </Property>
+  <Labels>
+    <Eligibility>counteroffer</Eligibility>
+    <Conditions>
+      <Condition code="VOE_30DAYS"/>
+      <Condition code="BANK_STMT_60DAYS"/>
+      <Condition code="INCREASE_DOWN_PAYMENT"/>
+    </Conditions>
+    <AdverseReasons>
+      <Reason code="LTV_EXCESS"/>
+    </AdverseReasons>
+  </Labels>
+</ULAD>

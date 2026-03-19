@@ -1,0 +1,56 @@
+{
+  "loan_id": "CASE0001",
+  "borrower": {
+    "first_name": "Casey",
+    "last_name": "Brooks",
+    "dob": "1987-09-17",
+    "ssn_seed": "A00X01"
+  },
+  "employment": [
+    {
+      "employer": "Cobalt Systems",
+      "type": "W2",
+      "annual_income": 73919.74,
+      "start_date": "2014-05-29"
+    }
+  ],
+  "assets": [
+    {
+      "type": "checking",
+      "institution": "Acme Bank",
+      "avg_balance": 8314.84
+    }
+  ],
+  "liabilities": [
+    {
+      "type": "revolving",
+      "balance": 44905.99,
+      "payment": 1493.33
+    }
+  ],
+  "property": {
+    "state": "CO",
+    "purchase_price": 307957.16
+  },
+  "product": {
+    "type": "30yr_fixed",
+    "loan_amount": 249137.34,
+    "ltv": 0.809,
+    "dti": 0.242,
+    "fico": 731
+  },
+  "labels": {
+    "eligibility": "counteroffer",
+    "conditions": [
+      "VOE_30DAYS",
+      "BANK_STMT_60DAYS",
+      "INCREASE_DOWN_PAYMENT"
+    ],
+    "adverse_reasons": [
+      {
+        "code": "LTV_EXCESS",
+        "text": "Loan-to-value ratio exceeds 80%."
+      }
+    ]
+  }
+}

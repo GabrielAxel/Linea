@@ -1,0 +1,46 @@
+<!-- SYNTHETIC ULAD-LIKE; NOT FOR PRODUCTION -->
+<ULAD xmlns="urn:synthetic:ulad">
+  <LoanID>CASE0007</LoanID>
+  <Borrower>
+    <Name first="Taylor" last="Grayson"/>
+    <DOB>1974-01-29</DOB>
+    <SSNSeed>A00X07</SSNSeed>
+  </Borrower>
+  <Loan>
+    <Program>CONF_30YR_FIXED</Program>
+    <FICO>757</FICO>
+    <LTV>0.772</LTV>
+    <DTI>0.336</DTI>
+    <LoanAmount currency="USD">878910.50</LoanAmount>
+  </Loan>
+  <Income>
+    <Employment type="W2">
+      <Employer>Cobalt Systems</Employer>
+      <AnnualIncome currency="USD">223315.49</AnnualIncome>
+      <StartDate>2012-09-17</StartDate>
+    </Employment>
+  </Income>
+  <Assets>
+    <Asset type="checking">
+      <Institution>Blue Ridge Savings</Institution>
+      <AvgBalance currency="USD">76028.04</AvgBalance>
+    </Asset>
+  </Assets>
+  <Liabilities>
+    <Liability type="revolving">
+      <Balance currency="USD">202171.61</Balance>
+      <Payment currency="USD">6250.97</Payment>
+    </Liability>
+  </Liabilities>
+  <Property>
+    <State>CO</State>
+    <PurchasePrice currency="USD">1138485.11</PurchasePrice>
+  </Property>
+  <Labels>
+    <Eligibility>approve</Eligibility>
+    <Conditions>
+      <Condition code="VOE_30DAYS"/>
+      <Condition code="BANK_STMT_60DAYS"/>
+    </Conditions>
+  </Labels>
+</ULAD>

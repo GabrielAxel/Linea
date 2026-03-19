@@ -1,0 +1,50 @@
+<!-- SYNTHETIC ULAD-LIKE; NOT FOR PRODUCTION -->
+<ULAD xmlns="urn:synthetic:ulad">
+  <LoanID>CASE0009</LoanID>
+  <Borrower>
+    <Name first="Morgan" last="Brooks"/>
+    <DOB>1986-10-10</DOB>
+    <SSNSeed>A00X09</SSNSeed>
+  </Borrower>
+  <Loan>
+    <Program>CONF_30YR_FIXED</Program>
+    <FICO>701</FICO>
+    <LTV>0.831</LTV>
+    <DTI>0.411</DTI>
+    <LoanAmount currency="USD">716906.19</LoanAmount>
+  </Loan>
+  <Income>
+    <Employment type="W2">
+      <Employer>Acme Analytics</Employer>
+      <AnnualIncome currency="USD">66068.20</AnnualIncome>
+      <StartDate>2013-04-03</StartDate>
+    </Employment>
+  </Income>
+  <Assets>
+    <Asset type="checking">
+      <Institution>Blue Ridge Savings</Institution>
+      <AvgBalance currency="USD">88979.19</AvgBalance>
+    </Asset>
+  </Assets>
+  <Liabilities>
+    <Liability type="revolving">
+      <Balance currency="USD">82181.43</Balance>
+      <Payment currency="USD">2263.82</Payment>
+    </Liability>
+  </Liabilities>
+  <Property>
+    <State>WA</State>
+    <PurchasePrice currency="USD">862703.00</PurchasePrice>
+  </Property>
+  <Labels>
+    <Eligibility>counteroffer</Eligibility>
+    <Conditions>
+      <Condition code="VOE_30DAYS"/>
+      <Condition code="BANK_STMT_60DAYS"/>
+      <Condition code="INCREASE_DOWN_PAYMENT"/>
+    </Conditions>
+    <AdverseReasons>
+      <Reason code="LTV_EXCESS"/>
+    </AdverseReasons>
+  </Labels>
+</ULAD>

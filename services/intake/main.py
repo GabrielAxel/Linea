@@ -294,52 +294,136 @@ def _ocr_pdf_all_text(pdf_path: Path) -> List[Dict[str, Any]]:
     return lines
 
 
+def _extract_bank_ending_balance_text(pdf_path: Path) -> Tuple[Optional[float], Optional[Dict[str, Any]]]:
+    """Extract ending balance via native text to avoid OCR noise."""
+    last_value: Optional[float] = None
+    last_provenance: Optional[Dict[str, Any]] = None
+    with fitz.open(pdf_path) as doc:
+        for page_number, page in enumerate(doc, start=1):
+            text = page.get_text("text")
+            if not text:
+                continue
+            for line in text.splitlines():
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                if "ending balance" not in stripped.lower():
+                    continue
+                for match in MONEY_PATTERN.finditer(stripped):
+                    raw_value = match.group(1).replace(",", "")
+                    try:
+                        amount = round(float(raw_value), 2)
+                    except ValueError:
+                        continue
+                    last_value = amount
+                    last_provenance = {
+                        "value": amount,
+                        "source_file": pdf_path.name,
+                        "page": page_number,
+                        "confidence": 0.99,
+                        "detail": "ending_balance_text",
+                    }
+    return last_value, last_provenance
+
+
 def _ocr_pdf_first_money(
     pdf_path: Path, hints: Iterable[str]
 ) -> Tuple[Optional[float], Optional[Dict[str, Any]], bool]:
     """Extract the first money amount from lines containing provided hints."""
     if not INTAKE_OCR:
         return None, {"source_file": "OCR", "error": "ocr_disabled_or_unavailable", "confidence": 0.0}, False
+    hints_lower = [hint.lower() for hint in hints]
+    is_bank_context = pdf_path.name.lower().startswith("bank_") or any("ending balance" in hint for hint in hints_lower)
+    if is_bank_context:
+        bank_value, bank_provenance = _extract_bank_ending_balance_text(pdf_path)
+        if bank_value is not None and bank_provenance is not None:
+            return bank_value, bank_provenance, True
     try:
         lines = _ocr_pdf_all_text(pdf_path)
     except TesseractNotFoundError:
         return None, {"source_file": "OCR", "error": "ocr_disabled_or_unavailable", "confidence": 0.0}, False
-    hints_lower = [hint.lower() for hint in hints]
+    if not lines:
+        return None, None, False
+    page_lines: Dict[int, List[Dict[str, Any]]] = {}
     for entry in lines:
-        lower = entry["text"].lower()
-        if any(hint in lower for hint in hints_lower):
-            match = MONEY_PATTERN.search(entry["text"])
-            if match:
+        page_lines.setdefault(entry["page"], []).append(entry)
+
+    global_fallback: Optional[Tuple[float, Dict[str, Any]]] = None
+    for page in sorted(page_lines):
+        entries = page_lines[page]
+        page_text = " ".join(e["text"] for e in entries)
+        page_confidence = max((e["confidence"] for e in entries), default=0.0)
+        page_conf_score = page_confidence / 100.0 if page_confidence else 0.6
+        page_values: List[float] = []
+        small_value_note: Optional[Dict[str, Any]] = None
+        page_had_hint = False
+
+        for idx, entry in enumerate(entries):
+            lower = entry["text"].lower()
+            if not any(hint in lower for hint in hints_lower):
+                continue
+            page_had_hint = True
+            window = entries[idx : min(idx + 3, len(entries))]
+            for lookahead in window:
+                match = MONEY_PATTERN.search(lookahead["text"])
+                if not match:
+                    continue
                 value = _to_money(match.group(0))
-                if value is not None:
-                    provenance = {
-                        "value": value,
-                        "source_file": pdf_path.name,
-                        "page": entry["page"],
-                        "confidence": max(entry["confidence"], 0.0) / 100.0,
-                    }
-                    if value < 500.0:
-                        provenance["detail"] = "ocr_unreliable_small_value"
-                        provenance["confidence"] = 0.2
-                        return None, provenance, False
-                    return value, provenance, True
-    # Fallback: scan every line for any money value
-    for entry in lines:
-        match = MONEY_PATTERN.search(entry["text"])
-        if match:
-            value = _to_money(match.group(0))
-            if value is not None:
+                if value is None:
+                    continue
                 provenance = {
                     "value": value,
                     "source_file": pdf_path.name,
-                    "page": entry["page"],
-                    "confidence": max(entry["confidence"], 0.0) / 100.0,
+                    "page": page,
+                    "confidence": max(lookahead["confidence"], 0.0) / 100.0,
                 }
-                if value < 500.0:
+                if value < 300.0:
                     provenance["detail"] = "ocr_unreliable_small_value"
                     provenance["confidence"] = 0.2
-                    return None, provenance, False
+                    if small_value_note is None:
+                        small_value_note = provenance
+                    continue
                 return value, provenance, True
+
+        if page_text:
+            for match in MONEY_PATTERN.finditer(page_text):
+                raw_value = match.group(1).replace(",", "")
+                try:
+                    amount = round(float(raw_value), 2)
+                except ValueError:
+                    continue
+                if amount >= 300.0:
+                    page_values.append(amount)
+
+        if page_had_hint:
+            if page_values:
+                page_max = max(page_values)
+                provenance = {
+                    "value": page_max,
+                    "source_file": pdf_path.name,
+                    "page": page,
+                    "confidence": page_conf_score,
+                    "detail": "fallback_max_currency_on_page",
+                }
+                return page_max, provenance, True
+            if small_value_note:
+                return None, small_value_note, False
+
+        if page_values:
+            page_max = max(page_values)
+            if global_fallback is None or page_max > global_fallback[0]:
+                provenance = {
+                    "value": page_max,
+                    "source_file": pdf_path.name,
+                    "page": page,
+                    "confidence": page_conf_score,
+                    "detail": "fallback_max_currency_on_page",
+                }
+                global_fallback = (page_max, provenance)
+
+    if global_fallback:
+        value, provenance = global_fallback
+        return value, provenance, True
     return None, None, False
 
 

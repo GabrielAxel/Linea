@@ -1,0 +1,50 @@
+<!-- SYNTHETIC ULAD-LIKE; NOT FOR PRODUCTION -->
+<ULAD xmlns="urn:synthetic:ulad">
+  <LoanID>CASE0003</LoanID>
+  <Borrower>
+    <Name first="Jordan" last="Dawson"/>
+    <DOB>1978-02-09</DOB>
+    <SSNSeed>A00X03</SSNSeed>
+  </Borrower>
+  <Loan>
+    <Program>CONF_30YR_FIXED</Program>
+    <FICO>710</FICO>
+    <LTV>0.81</LTV>
+    <DTI>0.253</DTI>
+    <LoanAmount currency="USD">725424.98</LoanAmount>
+  </Loan>
+  <Income>
+    <Employment type="W2">
+      <Employer>Acme Analytics</Employer>
+      <AnnualIncome currency="USD">191458.67</AnnualIncome>
+      <StartDate>2018-04-30</StartDate>
+    </Employment>
+  </Income>
+  <Assets>
+    <Asset type="checking">
+      <Institution>Frontier Trust</Institution>
+      <AvgBalance currency="USD">78829.51</AvgBalance>
+    </Asset>
+  </Assets>
+  <Liabilities>
+    <Liability type="revolving">
+      <Balance currency="USD">108726.24</Balance>
+      <Payment currency="USD">4044.36</Payment>
+    </Liability>
+  </Liabilities>
+  <Property>
+    <State>CO</State>
+    <PurchasePrice currency="USD">895586.40</PurchasePrice>
+  </Property>
+  <Labels>
+    <Eligibility>counteroffer</Eligibility>
+    <Conditions>
+      <Condition code="VOE_30DAYS"/>
+      <Condition code="BANK_STMT_60DAYS"/>
+      <Condition code="INCREASE_DOWN_PAYMENT"/>
+    </Conditions>
+    <AdverseReasons>
+      <Reason code="LTV_EXCESS"/>
+    </AdverseReasons>
+  </Labels>
+</ULAD>

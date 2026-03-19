@@ -1,0 +1,50 @@
+{
+  "loan_id": "CASE0007",
+  "borrower": {
+    "first_name": "Taylor",
+    "last_name": "Grayson",
+    "dob": "1974-01-29",
+    "ssn_seed": "A00X07"
+  },
+  "employment": [
+    {
+      "employer": "Cobalt Systems",
+      "type": "W2",
+      "annual_income": 223315.49,
+      "start_date": "2012-09-17"
+    }
+  ],
+  "assets": [
+    {
+      "type": "checking",
+      "institution": "Blue Ridge Savings",
+      "avg_balance": 76028.04
+    }
+  ],
+  "liabilities": [
+    {
+      "type": "revolving",
+      "balance": 202171.61,
+      "payment": 6250.97
+    }
+  ],
+  "property": {
+    "state": "CO",
+    "purchase_price": 1138485.11
+  },
+  "product": {
+    "type": "30yr_fixed",
+    "loan_amount": 878910.5,
+    "ltv": 0.772,
+    "dti": 0.336,
+    "fico": 757
+  },
+  "labels": {
+    "eligibility": "approve",
+    "conditions": [
+      "VOE_30DAYS",
+      "BANK_STMT_60DAYS"
+    ],
+    "adverse_reasons": []
+  }
+}

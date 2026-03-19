@@ -1,4 +1,4 @@
-"""Render synthetic supporting documents for AmeriSave AI loan cohorts.
+"""Render synthetic supporting documents for Linea AI loan cohorts.
 
 Generated PDFs emulate W-2, paystub, and bank statements consumed later by
 intake/OCR services to exercise the doc-to-decision pipeline.

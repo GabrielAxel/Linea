@@ -1,0 +1,56 @@
+{
+  "loan_id": "CASE0003",
+  "borrower": {
+    "first_name": "Jordan",
+    "last_name": "Dawson",
+    "dob": "1978-02-09",
+    "ssn_seed": "A00X03"
+  },
+  "employment": [
+    {
+      "employer": "Acme Analytics",
+      "type": "W2",
+      "annual_income": 191458.67,
+      "start_date": "2018-04-30"
+    }
+  ],
+  "assets": [
+    {
+      "type": "checking",
+      "institution": "Frontier Trust",
+      "avg_balance": 78829.51
+    }
+  ],
+  "liabilities": [
+    {
+      "type": "revolving",
+      "balance": 108726.24,
+      "payment": 4044.36
+    }
+  ],
+  "property": {
+    "state": "CO",
+    "purchase_price": 895586.4
+  },
+  "product": {
+    "type": "30yr_fixed",
+    "loan_amount": 725424.98,
+    "ltv": 0.81,
+    "dti": 0.253,
+    "fico": 710
+  },
+  "labels": {
+    "eligibility": "counteroffer",
+    "conditions": [
+      "VOE_30DAYS",
+      "BANK_STMT_60DAYS",
+      "INCREASE_DOWN_PAYMENT"
+    ],
+    "adverse_reasons": [
+      {
+        "code": "LTV_EXCESS",
+        "text": "Loan-to-value ratio exceeds 80%."
+      }
+    ]
+  }
+}

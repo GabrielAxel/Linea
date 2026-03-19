@@ -1,0 +1,51 @@
+<!-- SYNTHETIC ULAD-LIKE; NOT FOR PRODUCTION -->
+<ULAD xmlns="urn:synthetic:ulad">
+  <LoanID>CASE0005</LoanID>
+  <Borrower>
+    <Name first="Jordan" last="Fletcher"/>
+    <DOB>1977-05-26</DOB>
+    <SSNSeed>A00X05</SSNSeed>
+  </Borrower>
+  <Loan>
+    <Program>CONF_30YR_FIXED</Program>
+    <FICO>655</FICO>
+    <LTV>0.736</LTV>
+    <DTI>0.527</DTI>
+    <LoanAmount currency="USD">291014.31</LoanAmount>
+  </Loan>
+  <Income>
+    <Employment type="W2">
+      <Employer>Cobalt Systems</Employer>
+      <AnnualIncome currency="USD">220371.81</AnnualIncome>
+      <StartDate>2018-06-05</StartDate>
+    </Employment>
+  </Income>
+  <Assets>
+    <Asset type="checking">
+      <Institution>Frontier Trust</Institution>
+      <AvgBalance currency="USD">8113.61</AvgBalance>
+    </Asset>
+  </Assets>
+  <Liabilities>
+    <Liability type="revolving">
+      <Balance currency="USD">343022.20</Balance>
+      <Payment currency="USD">9674.33</Payment>
+    </Liability>
+  </Liabilities>
+  <Property>
+    <State>OR</State>
+    <PurchasePrice currency="USD">395399.88</PurchasePrice>
+  </Property>
+  <Labels>
+    <Eligibility>deny</Eligibility>
+    <Conditions>
+      <Condition code="VOE_30DAYS"/>
+      <Condition code="BANK_STMT_60DAYS"/>
+      <Condition code="RESERVES_PROOF"/>
+    </Conditions>
+    <AdverseReasons>
+      <Reason code="LOW_FICO"/>
+      <Reason code="DTI_EXCESS"/>
+    </AdverseReasons>
+  </Labels>
+</ULAD>

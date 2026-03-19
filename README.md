@@ -1,72 +1,132 @@
-# AmeriSave AI – Doc-to-Decision + Compliance + Eval (Demo)
+# Linea
 
-This repo is a **board-ready demo** of how a CAIO would ship agentic AI for a mortgage lender—focusing on **throughput, quality, and governance**.
+Linea is a synthetic mortgage demo that turns a loan folder into structured facts, validation results, an AUS-shaped payload, a compliance decision, a one-page underwriter brief, and a lineage trail for metrics and artifact inspection.
 
-**90-second Goal:** Drop a **synthetic loan folder**. App extracts facts, validates, builds a **DU/LPA-shaped payload** (mock submit), produces a **one-page underwriter brief**, and—if denied—emits **specific adverse-action reasons** with an **audit trail**. The **dashboard** shows **AUS-ready%**, **touches/file**, and **time-to-brief**.
+## What the app does
 
-## What it does
-1. **Doc-to-Decision Agent**: Ingests synthetic **URLA/ULAD-like XML** + **W-2/paystub/bank PDFs**, extracts facts, runs **ULAD-style** and **cross-doc** checks, and produces a concise **underwriter brief** with **conditions to clear**.  
-2. **AUS-shaped Adapter**: Builds a **DU/LPA-shaped** payload (mock submit) to prove compatibility with standard rails.  
-3. **Compliance Guardian**: For denials or counteroffers, generates **Reg-B-style specific reasons** (no boilerplate) with an **audit trail** and policy guardrails.  
-4. **Eval & Lineage**: Logs every run (inputs → prompts → model/version → outputs → metrics) and shows a **dashboard** of KPIs: **AUS-ready %**, **touches/file**, **time-to-brief**, **adverse-action specificity**, **extraction F1**.
+1. Intake reads a case folder containing `loan.json`, `urla_ulad.xml`, and supporting PDFs.
+2. Validation applies cross-document and policy checks.
+3. AUS adapter builds a DU/LPA-shaped mock payload.
+4. Compliance generates specific adverse-action reasons when needed.
+5. Summarizer produces a brief for the underwriter.
+6. Lineage stores run metadata, metrics, and artifact paths in SQLite.
+7. Streamlit shows recent runs, KPIs, and generated artifacts.
 
-## Quickstart
-**Docker**
+## Repo layout
+
+- `main.py`: main FastAPI app that mounts the sub-services and exposes the orchestration endpoints.
+- `apps/ui/Home.py`: Streamlit dashboard.
+- `services/`: individual FastAPI services for intake, validation, AUS adapter, compliance, summarizer, and lineage.
+- `scripts/run_demo_end_to_end.py`: CLI runner for a single synthetic case.
+- `evals/`: KPI helpers and demo datasets.
+- `data/synth/`: synthetic loan cases used for demo runs.
+- `data/policy/`, `data/schemas/`, `prompts/`, `tests/`: placeholders for policy, schemas, prompts, and tests.
+
+## Requirements
+
+- Python 3.11+
+- Tesseract OCR installed locally if you want OCR enabled outside Docker
+- Docker and Docker Compose if you want the containerized flow
+
+## Local setup
+
+```bash
+make bootstrap
+```
+
+That creates `.venv` and installs `requirements.txt`.
+
+Optional:
+
+```bash
+cp .env.example .env
+```
+
+The shipped `.env.example` currently exposes `LLM_MODEL` and `LLM_TEMPERATURE`.
+
+## Run locally
+
+Start the API:
+
+```bash
+. .venv/bin/activate
+uvicorn main:app --reload
+```
+
+Start the UI in a second terminal:
+
+```bash
+. .venv/bin/activate
+streamlit run apps/ui/Home.py
+```
+
+Endpoints:
+
+- API: `http://localhost:8000`
+- API docs: `http://localhost:8000/docs`
+- API health: `http://localhost:8000/healthz`
+- UI: `http://localhost:8501`
+
+## Run with Docker
+
 ```bash
 docker compose build
 docker compose up
-# API: http://localhost:8000  |  UI: http://localhost:8501
-# Health: http://localhost:8000/healthz  |  Docs: http://localhost:8000/docs
+```
 
-------
-Local
+This starts:
 
-make bootstrap
-uvicorn main:app --reload
-# In another terminal:
-streamlit run apps/ui/Home.py
+- API on `http://localhost:8000`
+- UI on `http://localhost:8501`
 
+## Demo data
 
-Data & Demo
+Synthetic cases live under `data/synth/A/CASE0001` through `data/synth/A/CASE0010`.
 
-make data      # (Step 3 will add generators)
-make demo      # (Step 10 will add the end-to-end runner)
+Each case contains:
 
-Repo at a glance
+- `loan.json`
+- `urla_ulad.xml`
+- `w2_2024.pdf`
+- `paystub_may.pdf`
+- `bank_apr_may.pdf`
 
-services/ — FastAPI micro-services: intake, validation, aus_adapter, compliance, summarizer, lineage
+Some cases also include `*_noisy.pdf` variants used by intake when present.
 
-scripts/ — Synthetic data generators and end-to-end runner
+## Running a demo case
 
-evals/ — Datasets and metrics
+With the API running, trigger one case through the main orchestration endpoint:
 
-apps/ui/ — Streamlit dashboard (KPIs, drill-down)
+```bash
+curl -X POST http://localhost:8000/run \
+  -H 'Content-Type: application/json' \
+  -d '{"case":"data/synth/A/CASE0001","dataset":"cohort_A"}'
+```
 
-prompts/ — Runtime prompts (validator/brief/adverse-action)
+Or run the end-to-end CLI directly against the individual services:
 
-data/ — policy/ (reason templates, guardrails), schemas/ (summaries), synth/ (generated cases)
+```bash
+. .venv/bin/activate
+python scripts/run_demo_end_to_end.py --case data/synth/A/CASE0001
+```
 
-KPIs
+Generated outputs are written to `artifacts/<CASE_ID>/` and lineage state is stored in `.data/lineage.db`.
 
-AUS-ready on first pass (%)
+## Environment variables
 
-Touches per file (proxy: # of “conditions to clear”)
+- `INTAKE_OCR`: defaults to `on`; set to `off` to disable OCR in the intake service.
+- `LLM_MODEL`: passed through in Docker; current app code defaults to `gpt-5-codex` where model metadata is recorded.
+- `LLM_TEMPERATURE`: passed through in Docker for compatibility with future model-backed flows.
 
-Time to underwriter brief (s)
+## Tooling
 
-Adverse-action specificity (numeric + field anchors; no banned phrases)
+- `make bootstrap`: create virtualenv and install dependencies.
+- `make up`: start Docker Compose with a rebuild.
+- `make down`: stop Docker Compose and remove volumes.
+- `make fmt`: run `ruff check --fix`.
+- `make test`: run `pytest -q`.
 
-Extraction F1 (extracted facts vs. synthetic truth)
+## Notes for a fresh GitHub repo
 
-Guardrails
-
-Structured outputs only (JSON schema + retries)
-
-Synthetic data only; PII placeholders; redact logs
-
-Forbid vague “algorithm decided” phrasing; require specific reasons
-
-Every run versioned (dataset, prompts, model, metrics)
-
-DB: SQLite (WAL); API writes, UI reads.
-LLM runtime env: LLM_MODEL (default gpt-5-codex), LLM_TEMPERATURE (default 0.2).
+- Runtime outputs such as `.venv/`, `.data/`, `artifacts/`, caches, and local SQLite files are intentionally ignored.
+- The committed demo data under `data/synth/` is kept because the app relies on it for reproducible runs.

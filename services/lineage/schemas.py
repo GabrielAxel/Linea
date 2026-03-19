@@ -1,4 +1,4 @@
-"""Core lineage schemas shared across the AmeriSave AI demo services.
+"""Core lineage schemas shared across the Linea AI demo services.
 
 These Pydantic models capture the artifacts emitted by the doc-to-decision
 pipeline: extracted facts, validation outcomes, AUS-shaped payloads, final
@@ -150,7 +150,7 @@ def _demo_instances() -> List[BaseModel]:
     brief = Brief(
         loan_id="LN-0001",
         markdown=(
-            "# AmeriSave AI Underwriter Brief\n\n"
+            "# Linea Underwriter Brief\n\n"
             "- Borrower FICO: 742\n"
             "- DTI: 38.5%\n"
             "- Conditions: Appraisal review, reserves verification\n"

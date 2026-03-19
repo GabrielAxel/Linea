@@ -1,0 +1,50 @@
+<!-- SYNTHETIC ULAD-LIKE; NOT FOR PRODUCTION -->
+<ULAD xmlns="urn:synthetic:ulad">
+  <LoanID>CASE0008</LoanID>
+  <Borrower>
+    <Name first="Alex" last="Adams"/>
+    <DOB>1981-12-20</DOB>
+    <SSNSeed>A00X08</SSNSeed>
+  </Borrower>
+  <Loan>
+    <Program>CONF_30YR_FIXED</Program>
+    <FICO>684</FICO>
+    <LTV>0.915</LTV>
+    <DTI>0.391</DTI>
+    <LoanAmount currency="USD">317914.54</LoanAmount>
+  </Loan>
+  <Income>
+    <Employment type="W2">
+      <Employer>Summit Manufacturing</Employer>
+      <AnnualIncome currency="USD">270204.71</AnnualIncome>
+      <StartDate>2017-08-12</StartDate>
+    </Employment>
+  </Income>
+  <Assets>
+    <Asset type="checking">
+      <Institution>Blue Ridge Savings</Institution>
+      <AvgBalance currency="USD">10652.74</AvgBalance>
+    </Asset>
+  </Assets>
+  <Liabilities>
+    <Liability type="revolving">
+      <Balance currency="USD">274046.88</Balance>
+      <Payment currency="USD">8809.66</Payment>
+    </Liability>
+  </Liabilities>
+  <Property>
+    <State>OR</State>
+    <PurchasePrice currency="USD">347447.59</PurchasePrice>
+  </Property>
+  <Labels>
+    <Eligibility>deny</Eligibility>
+    <Conditions>
+      <Condition code="VOE_30DAYS"/>
+      <Condition code="BANK_STMT_60DAYS"/>
+      <Condition code="RESERVES_PROOF"/>
+    </Conditions>
+    <AdverseReasons>
+      <Reason code="LTV_EXCESS"/>
+    </AdverseReasons>
+  </Labels>
+</ULAD>

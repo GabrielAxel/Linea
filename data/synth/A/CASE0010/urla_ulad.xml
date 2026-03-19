@@ -1,0 +1,50 @@
+<!-- SYNTHETIC ULAD-LIKE; NOT FOR PRODUCTION -->
+<ULAD xmlns="urn:synthetic:ulad">
+  <LoanID>CASE0010</LoanID>
+  <Borrower>
+    <Name first="Morgan" last="Walker"/>
+    <DOB>1980-10-21</DOB>
+    <SSNSeed>A00X10</SSNSeed>
+  </Borrower>
+  <Loan>
+    <Program>CONF_30YR_FIXED</Program>
+    <FICO>756</FICO>
+    <LTV>0.747</LTV>
+    <DTI>0.513</DTI>
+    <LoanAmount currency="USD">239607.61</LoanAmount>
+  </Loan>
+  <Income>
+    <Employment type="W2">
+      <Employer>Northwind Medical</Employer>
+      <AnnualIncome currency="USD">242544.52</AnnualIncome>
+      <StartDate>2013-06-09</StartDate>
+    </Employment>
+  </Income>
+  <Assets>
+    <Asset type="checking">
+      <Institution>Harbor Bank</Institution>
+      <AvgBalance currency="USD">11720.56</AvgBalance>
+    </Asset>
+  </Assets>
+  <Liabilities>
+    <Liability type="revolving">
+      <Balance currency="USD">385976.15</Balance>
+      <Payment currency="USD">10360.14</Payment>
+    </Liability>
+  </Liabilities>
+  <Property>
+    <State>CO</State>
+    <PurchasePrice currency="USD">320759.85</PurchasePrice>
+  </Property>
+  <Labels>
+    <Eligibility>deny</Eligibility>
+    <Conditions>
+      <Condition code="VOE_30DAYS"/>
+      <Condition code="BANK_STMT_60DAYS"/>
+      <Condition code="RESERVES_PROOF"/>
+    </Conditions>
+    <AdverseReasons>
+      <Reason code="DTI_EXCESS"/>
+    </AdverseReasons>
+  </Labels>
+</ULAD>

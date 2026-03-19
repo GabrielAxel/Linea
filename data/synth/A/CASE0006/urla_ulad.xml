@@ -1,0 +1,51 @@
+<!-- SYNTHETIC ULAD-LIKE; NOT FOR PRODUCTION -->
+<ULAD xmlns="urn:synthetic:ulad">
+  <LoanID>CASE0006</LoanID>
+  <Borrower>
+    <Name first="Morgan" last="Ellis"/>
+    <DOB>1979-07-16</DOB>
+    <SSNSeed>A00X06</SSNSeed>
+  </Borrower>
+  <Loan>
+    <Program>CONF_30YR_FIXED</Program>
+    <FICO>655</FICO>
+    <LTV>0.822</LTV>
+    <DTI>0.312</DTI>
+    <LoanAmount currency="USD">581255.56</LoanAmount>
+  </Loan>
+  <Income>
+    <Employment type="W2">
+      <Employer>Cobalt Systems</Employer>
+      <AnnualIncome currency="USD">134321.21</AnnualIncome>
+      <StartDate>2018-01-16</StartDate>
+    </Employment>
+  </Income>
+  <Assets>
+    <Asset type="checking">
+      <Institution>Granite Credit Union</Institution>
+      <AvgBalance currency="USD">15528.43</AvgBalance>
+    </Asset>
+  </Assets>
+  <Liabilities>
+    <Liability type="revolving">
+      <Balance currency="USD">112506.97</Balance>
+      <Payment currency="USD">3495.72</Payment>
+    </Liability>
+  </Liabilities>
+  <Property>
+    <State>CA</State>
+    <PurchasePrice currency="USD">707123.55</PurchasePrice>
+  </Property>
+  <Labels>
+    <Eligibility>deny</Eligibility>
+    <Conditions>
+      <Condition code="VOE_30DAYS"/>
+      <Condition code="BANK_STMT_60DAYS"/>
+      <Condition code="RESERVES_PROOF"/>
+    </Conditions>
+    <AdverseReasons>
+      <Reason code="LOW_FICO"/>
+      <Reason code="LTV_EXCESS"/>
+    </AdverseReasons>
+  </Labels>
+</ULAD>
